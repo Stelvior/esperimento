@@ -1,0 +1,403 @@
+﻿/* === MENU MOBILE OFF-CANVAS - CORREÇÕES APLICADAS === */
+
+/* Overlay para fechar menu clicando fora */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(7, 32, 66, 0.8); /* Azul marinho com transparência */
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    z-index: 1000;
+}
+
+.overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* CORREÇÃO: Menu desktop sempre visível em telas grandes */
+.desktop-menu {
+    display: flex;
+}
+
+/* === CORREÇÃO CRÍTICA: Menu mobile === */
+.mobile-menu {
+    display: none;
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: min(75vw, 350px);
+    height: 100vh;
+    background: linear-gradient(135deg, var(--azul-marinho) 0%, var(--azul-escuro) 100%);
+    flex-direction: column !important; /* FORÇAR VERTICAL */
+    justify-content: flex-start;
+    align-items: stretch;
+    padding: 90px 25px 30px; /* Aumentado para caber todos os links */
+    box-shadow: -8px 0 25px rgba(7, 32, 66, 0.4);
+    transition: right 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    z-index: 1100;
+    overflow-y: auto;
+}
+
+/* === CORREÇÃO: Garantir que menu abra na VERTICAL === */
+.mobile-menu ul {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+    width: 100% !important;
+}
+
+.mobile-menu ul li {
+    width: 100% !important;
+    opacity: 0;
+    transform: translateX(30px);
+    animation: slideInMenu 0.4s ease forwards;
+}
+
+/* CORREÇÃO: Botão de fechar específico para mobile */
+.close-menu {
+    position: absolute;
+    top: 25px; /* Ajustado para não sobrepor */
+    right: 25px;
+    font-size: 35px;
+    color: var(--branco);
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    transition: var(--transition-smooth);
+    border: none;
+    z-index: 1101;
+}
+
+.close-menu:hover {
+    background: rgba(79, 209, 199, 0.2);
+    color: var(--azul-claro);
+    transform: scale(1.1);
+}
+
+/* CORREÇÃO: Hamburger visível apenas no mobile */
+.hamburger {
+    display: none;
+    cursor: pointer;
+    font-size: 28px;
+    color: var(--branco);
+    transition: var(--transition-smooth);
+    padding: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    margin-left: 15px !important; /* CORREÇÃO: Mais espaço à esquerda */
+}
+
+.hamburger:hover {
+    background: rgba(79, 209, 199, 0.2);
+    color: var(--azul-claro);
+    transform: scale(1.1);
+}
+
+/* === CORREÇÃO: Links do menu com ícones === */
+.mobile-menu ul li a {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--branco);
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    width: 100% !important;
+    padding: 16px 20px !important;
+    text-decoration: none;
+    border-radius: var(--border-radius);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 4px;
+    transition: var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+}
+
+/* === CORREÇÃO: Ícones específicos para cada link === */
+.mobile-menu ul li a i {
+    font-style: normal;
+    font-size: 20px;
+    width: 24px;
+    text-align: center;
+}
+
+/* Home */
+.mobile-menu ul li a[href="index.html"] i::before {
+    content: "🏠";
+}
+
+/* Produtos */
+.mobile-menu ul li a[href*="produtos"] i::before {
+    content: "🐟";
+}
+
+/* Sobre */
+.mobile-menu ul li a[href*="sobre"] i::before {
+    content: "ℹ️";
+}
+
+/* Contato */
+.mobile-menu ul li a[href="#contato"] i::before {
+    content: "📞";
+}
+
+.mobile-menu ul li a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(79, 209, 199, 0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.mobile-menu ul li a:hover::before {
+    left: 100%;
+}
+
+.mobile-menu ul li a:hover {
+    background: rgba(79, 209, 199, 0.15);
+    border-color: var(--azul-claro);
+    color: var(--branco);
+    transform: translateX(8px);
+    box-shadow: 0 4px 15px rgba(79, 209, 199, 0.2);
+}
+
+.mobile-menu ul li a:active {
+    transform: translateX(4px) scale(0.98);
+}
+
+/* Links ativos com azul claro */
+.mobile-menu ul li a.active {
+    background: rgba(79, 209, 199, 0.2);
+    border-color: var(--azul-claro);
+    color: var(--branco);
+    font-weight: 600;
+}
+
+.mobile-menu ul li a.active::after {
+    content: '';
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    background: var(--azul-claro);
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(79, 209, 199, 0.5);
+}
+
+/* === MENU RESPONSIVO === */
+@media (max-width: 968px) {
+    /* CORREÇÃO: Esconder navegação desktop no mobile */
+    .desktop-menu {
+        display: none !important;
+    }
+    
+    /* CORREÇÃO: Mostrar hambúrguer apenas no mobile */
+    .hamburger {
+        display: flex !important;
+        margin-left: 15px !important; /* CORREÇÃO: Posição */
+    }
+
+    /* CORREÇÃO: Mostrar menu mobile quando ativo */
+    .mobile-menu.active {
+        display: flex !important;
+        right: 0 !important;
+        flex-direction: column !important; /* GARANTIR VERTICAL */
+    }
+
+    /* CORREÇÃO: Header do menu mobile - NOME CORRETO DA PEIXARIA */
+    .mobile-menu::before {
+        content: 'L&A Pescados e Mariscos';
+        position: absolute;
+        top: 30px;
+        left: 25px;
+        font-family: 'Poppins', sans-serif;
+        font-size: 20px; /* Ajustado para caber o nome completo */
+        font-weight: 700;
+        color: var(--azul-claro);
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        line-height: 1.2;
+        max-width: calc(100% - 80px);
+    }
+}
+
+@media (max-width: 768px) {
+    /* CORREÇÃO: Ajustes específicos para mobile */
+    .mobile-menu {
+        width: min(75vw, 350px) !important;
+        padding: 90px 25px 30px !important; /* Mais espaço no topo */
+    }
+
+    .mobile-menu ul li:nth-child(1) { animation-delay: 0.1s; }
+    .mobile-menu ul li:nth-child(2) { animation-delay: 0.2s; }
+    .mobile-menu ul li:nth-child(3) { animation-delay: 0.3s; }
+    .mobile-menu ul li:nth-child(4) { animation-delay: 0.4s; }
+
+    @keyframes slideInMenu {
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+}
+
+/* === BREAKPOINTS ESPECÍFICOS === */
+@media (max-width: 580px) {
+    .mobile-menu {
+        width: min(85vw, 300px) !important;
+        padding: 80px 20px 25px !important;
+    }
+
+    .mobile-menu ul li a {
+        font-size: 16px;
+        padding: 14px 18px !important;
+    }
+
+    .close-menu {
+        top: 22px;
+        right: 20px;
+        font-size: 30px;
+        width: 36px;
+        height: 36px;
+    }
+
+    /* CORREÇÃO: Nome da peixaria ajustado para telas menores */
+    .mobile-menu::before {
+        font-size: 18px;
+        top: 25px;
+        left: 20px;
+        max-width: calc(100% - 70px);
+    }
+}
+
+@media (max-width: 480px) {
+    .mobile-menu {
+        width: 100vw !important;
+        padding: 80px 20px 25px !important;
+        right: -100vw;
+    }
+
+    .mobile-menu ul li a {
+        font-size: 15px;
+        padding: 12px 16px !important;
+    }
+
+    /* CORREÇÃO: Nome da peixaria ajustado para telas muito pequenas */
+    .mobile-menu::before {
+        font-size: 16px;
+        top: 22px;
+        left: 20px;
+        max-width: calc(100% - 60px);
+    }
+
+    .close-menu {
+        top: 20px;
+        right: 20px;
+        font-size: 28px;
+        width: 34px;
+        height: 34px;
+    }
+}
+
+/* === ESTADOS DE TRANSIÇÃO === */
+.mobile-menu.opening {
+    animation: slideInFromRight 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.mobile-menu.closing {
+    animation: slideOutToRight 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+@keyframes slideInFromRight {
+    from {
+        right: -100%;
+        opacity: 0;
+    }
+    to {
+        right: 0;
+        opacity: 1;
+    }
+}
+
+@keyframes slideOutToRight {
+    from {
+        right: 0;
+        opacity: 1;
+    }
+    to {
+        right: -100%;
+        opacity: 0;
+    }
+}
+
+/* === MELHORIAS DE PERFORMANCE === */
+.mobile-menu {
+    will-change: right;
+    transform: translateZ(0);
+}
+
+.mobile-menu ul li a {
+    will-change: transform, background-color;
+}
+
+/* === SCROLLBAR CUSTOMIZADA PARA MENU === */
+.mobile-menu::-webkit-scrollbar {
+    width: 4px;
+}
+
+.mobile-menu::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.mobile-menu::-webkit-scrollbar-thumb {
+    background: rgba(79, 209, 199, 0.3);
+    border-radius: 2px;
+}
+
+.mobile-menu::-webkit-scrollbar-thumb:hover {
+    background: rgba(79, 209, 199, 0.5);
+}
+
+/* CORREÇÃO: Prevenir scroll do body quando menu está aberto */
+body.menu-open {
+    overflow: hidden;
+}
+
+/* CORREÇÃO: Estados do hamburger quando ativo */
+.hamburger.active {
+    background: rgba(79, 209, 199, 0.2);
+    color: var(--azul-claro);
+    transform: rotate(90deg);
+}
+
+/* CORREÇÃO: Garantir que overlay cubra tudo */
+.overlay {
+    z-index: 1050;
+}
+
+.mobile-menu {
+    z-index: 1060;
+}
+
+.close-menu {
+    z-index: 1070;
+}
